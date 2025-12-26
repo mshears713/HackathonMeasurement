@@ -275,17 +275,25 @@ void oscillator_write(int idx, int position)
 
     int angle = osc->pos + osc->trim;
 
+    // Apply safety limits for all servos
     angle = MIN(MAX(angle, 0), 180);
+    
+    // Additional safety limits for hand servos (indices 4 and 5)
+    // to prevent mechanical damage and reduce stress
+    if (idx == 4 || idx == 5) {  // LEFT_HAND or RIGHT_HAND
+        angle = MIN(MAX(angle, 20), 160);  // More restrictive range for hands
+        PR_DEBUG("Hand servo %d: angle limited to safe range [20-160]: %d", idx, angle);
+    }
 
-    // 计算占空比
+    // Calculate the duty cycle
     uint32_t duty = (uint32_t)((0.5 + angle / 180.0 * 2.0) * 10000 / 20);
     
-    // 计算占空比百分比 (duty/10000 * 100)
-    //float duty_percent = (float)duty / 100.0f;
+    //  (duty/10000 * 100)
+    float duty_percent = (float)duty / 100.0f;
     
-    // 合并的占空比打印信息 - 显示百分比
-   // PR_DEBUG("oscillator_write: idx=%d, pin=%d, pwm_channel=%d, pos=%d->angle=%d(trim:%d), duty=%d, duty_percent=%.1f%%", 
-     //         idx, osc->pin, osc->pwm_channel, position, angle, osc->trim, duty, duty_percent);
+    // Combined duty cycle printing information - Displays percentage
+   PR_DEBUG("oscillator_write: idx=%d, pin=%d, pwm_channel=%d, pos=%d->angle=%d(trim:%d), duty=%d, duty_percent=%.1f%%", 
+             idx, osc->pin, osc->pwm_channel, position, angle, osc->trim, duty, duty_percent);
 
     tkl_pwm_duty_set(osc->pwm_channel, duty);
     tkl_pwm_start(osc->pwm_channel);
