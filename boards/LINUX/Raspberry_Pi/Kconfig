@@ -1,0 +1,60 @@
+config CHIP_CHOICE
+    string
+    default "Raspberry_Pi"
+
+config BOARD_CHOICE
+    string
+    default "Raspberry_Pi"
+
+config BOARD_CONFIG
+    bool
+    default y
+    select ENABLE_QRCODE
+
+choice RASPBERRY_PI_MODEL
+    prompt "Choose Raspberry Pi model"
+    default RASPBERRY_PI_4
+    help
+        Select the Raspberry Pi model you are using.
+
+    config RASPBERRY_PI_4
+        bool "Raspberry Pi 4B/400"
+        help
+            Raspberry Pi 4 Model B or Pi 400 with BCM2711 (ARMv8)
+
+    config RASPBERRY_PI_5
+        bool "Raspberry Pi 5"
+        help
+            Raspberry Pi 5 with BCM2712 (ARMv8)
+endchoice
+
+# Audio codec configuration for Raspberry Pi platform
+config AUDIO_CODEC_NAME
+    string "Audio codec device name"
+    default "alsa_audio"
+    ---help---
+        Name of the audio codec device. This name is used to identify
+        the audio device when calling tdl_audio_find().
+
+config ENABLE_KEYBOARD_INPUT
+    bool "Enable keyboard input for Raspberry Pi"
+    default y
+    ---help---
+        Enable keyboard input handling for Raspberry Pi platform.
+        Allows using keyboard keys to control the application:
+        - 'S' key: Start/stop conversation
+        - 'V' key: Volume up
+        - 'D' key: Volume down
+        - 'Q' key: Quit application
+
+config BUTTON_NAME
+    string "Button device name"
+    default "button"
+    ---help---
+        Name of the button device (keyboard on Raspberry Pi).
+
+config LED_NAME
+    string "LED device name"  
+    default "led"
+    ---help---
+        Name of the LED device (placeholder for Raspberry Pi).

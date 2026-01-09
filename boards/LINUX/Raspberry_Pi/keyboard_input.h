@@ -1,6 +1,6 @@
 /**
  * @file keyboard_input.h
- * @brief Keyboard input handler for Ubuntu platform
+ * @brief Keyboard input handler for Raspberry Pi platform
  *
  * Provides keyboard input handling to simulate button press for chat triggering.
  * Press 'S' key to start/stop conversation.

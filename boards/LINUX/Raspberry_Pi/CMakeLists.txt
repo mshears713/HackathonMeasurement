@@ -1,13 +1,13 @@
 ##
 # @file CMakeLists.txt
-# @brief Ubuntu board configuration
+# @brief Raspberry Pi board configuration
 #/
 
 # MODULE_PATH
 set(MODULE_PATH ${CMAKE_CURRENT_LIST_DIR})
 
 # MODULE_NAME
-set(MODULE_NAME "Ubuntu")
+set(MODULE_NAME "Raspberry_Pi")
 
 # LIB_SRCS
 set(LIB_SRCS
@@ -40,7 +40,7 @@ target_include_directories(${MODULE_NAME}
 # Link ALSA library if ALSA support is enabled
 if (CONFIG_ENABLE_AUDIO_ALSA STREQUAL "y")
     target_link_libraries(${MODULE_NAME} PUBLIC asound)
-    message(STATUS "Ubuntu board: Linking ALSA library")
+    message(STATUS "Raspberry Pi board: Linking ALSA library")
 endif()
 
 

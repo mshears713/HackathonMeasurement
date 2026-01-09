@@ -1,10 +1,10 @@
 /**
  * @file board_com_api.c
  * @author Tuya Inc.
- * @brief Implementation of common board-level hardware registration APIs for Ubuntu platform.
+ * @brief Implementation of common board-level hardware registration APIs for Raspberry Pi platform.
  *
  * This file provides the implementation for initializing and registering hardware
- * components on the Ubuntu/Linux platform, with primary focus on ALSA audio support.
+ * components on the Linux platform, with primary focus on ALSA audio support.
  *
  * @copyright Copyright (c) 2021-2025 Tuya Inc. All Rights Reserved.
  */
@@ -43,7 +43,7 @@
 ***********************************************************/
 
 /**
- * @brief Registers ALSA audio device for Ubuntu platform
+ * @brief Registers ALSA audio device for Raspberry Pi platform
  *
  * This function initializes and registers the ALSA audio driver for audio
  * capture (microphone) and playback (speaker) functionality. It is only
@@ -107,7 +107,7 @@ static OPERATE_RET __board_register_audio(void)
     rt = tdd_audio_alsa_register(AUDIO_CODEC_NAME, alsa_cfg);
     if (OPRT_OK != rt) {
         PR_WARN("Failed to register ALSA audio driver: %d", rt);
-        PR_WARN("This is expected on Ubuntu systems without audio hardware");
+        PR_WARN("This is expected on Raspberry Pi systems without audio hardware");
         PR_WARN("Application will continue without audio functionality");
         return rt;
     }
@@ -149,9 +149,9 @@ static void __keyboard_event_callback(KEYBOARD_EVENT_E event, void *arg)
 #endif
 
 /**
- * @brief Registers button hardware for Ubuntu platform
+ * @brief Registers button hardware for Raspberry Pi platform
  *
- * On Ubuntu, we use keyboard input instead of physical buttons.
+ * On Raspberry Pi, we use keyboard input instead of physical buttons.
  * Press 'S' key to trigger conversation.
  *
  * @return OPERATE_RET - OPRT_OK on success
@@ -176,9 +176,9 @@ static OPERATE_RET __board_register_button(void)
 }
 
 /**
- * @brief Registers LED hardware for Ubuntu platform
+ * @brief Registers LED hardware for Raspberry Pi platform
  *
- * Note: LED support on Ubuntu may require platform-specific implementation
+ * Note: LED support on Raspberry Pi may require platform-specific implementation
  * or GPIO access. This is a placeholder for future implementation.
  *
  * @return OPERATE_RET - OPRT_OK on success
@@ -188,16 +188,16 @@ static OPERATE_RET __board_register_led(void)
     OPERATE_RET rt = OPRT_OK;
 
 #if defined(LED_NAME)
-    // TODO: Implement LED support for Ubuntu if needed
+    // TODO: Implement LED support for Raspberry Pi if needed
     // This may involve software indicators or GPIO access
-    PR_DEBUG("LED support not yet implemented for Ubuntu platform");
+    PR_DEBUG("LED support not yet implemented for Raspberry Pi platform");
 #endif
 
     return rt;
 }
 
 /**
- * @brief Registers all the hardware peripherals on the Ubuntu platform.
+ * @brief Registers all the hardware peripherals on the Raspberry Pi platform.
  * 
  * This function initializes and registers hardware components including:
  * - ALSA audio device (if ENABLE_AUDIO_ALSA is enabled)
@@ -210,7 +210,7 @@ OPERATE_RET board_register_hardware(void)
 {
     OPERATE_RET rt = OPRT_OK;
 
-    PR_INFO("Registering Ubuntu platform hardware...");
+    PR_INFO("Registering Raspberry Pi platform hardware...");
 
     // Register audio device (ALSA)
     rt = __board_register_audio();
@@ -231,7 +231,7 @@ OPERATE_RET board_register_hardware(void)
         PR_WARN("LED registration failed: %d", rt);
     }
 
-    PR_INFO("Ubuntu platform hardware registration completed");
+    PR_INFO("Raspberry Pi platform hardware registration completed");
 
     return OPRT_OK;
 }

@@ -1,6 +1,6 @@
 /**
  * @file keyboard_input.c
- * @brief Implementation of keyboard input handler for Ubuntu platform
+ * @brief Implementation of keyboard input handler for Raspberry Pi platform
  *
  * Provides non-blocking keyboard input handling to trigger chat conversations.
  * Press 'S' to start/stop conversation, 'Q' to quit.
